@@ -164,113 +164,39 @@ textarea{resize:vertical;min-height:72px}
 </head>
 <body>
 <script>
+/* 접근 비밀번호 게이트 (단일 스크립트)
+   - 기준 해시: Firebase /config/pwHash (비밀번호 변경 기능이 여기에 저장)
+   - 원격을 못 읽을 때만 기본 비밀번호 해시(DEFAULT_HASH)로 대체
+   - 입력 시점에 원격 해시를 직접 조회해서 검증 → 기기별 localStorage 꼬임/경쟁 상태 없음 */
 (function(){
-  var DEFAULT_HASH='';
+  var DEFAULT_HASH='12b408838e33f12bf8886792e6d44de0d9623e2bbf833b70f9f2e13fdf802706';
   var OVERRIDE_KEY='yab26pwHash';
   var AUTH_KEY='yab26auth';
-  var GH_TOKEN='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';
-  var GH_REPO='okjungil/yab-notice-2026';
-  var RAW_CONFIG='https://raw.githubusercontent.com/'+GH_REPO+'/data/data/config.json';
+  var REMOTE_PW_URL='https://yab-notice-2026-default-rtdb.asia-southeast1.firebasedatabase.app/config/pwHash.json';
 
-  /* 항상 DEFAULT_HASH를 기준으로 초기화 (이전 Firebase 잔여값 방지) */
-  var stored=localStorage.getItem(OVERRIDE_KEY);
-  if(!stored||stored.length!==64){
-    localStorage.setItem(OVERRIDE_KEY,DEFAULT_HASH);
+  function isHash(h){return typeof h==='string'&&/^[0-9a-f]{64}$/.test(h);}
+  function cachedHash(){var h=localStorage.getItem(OVERRIDE_KEY);return isHash(h)?h:DEFAULT_HASH;}
+
+  function fetchRemoteHash(){
+    var ctl=window.AbortController?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort();},5000):null;
+    return fetch(REMOTE_PW_URL+'?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(h){if(timer)clearTimeout(timer);return isHash(h)?h:null;})
+      .catch(function(){if(timer)clearTimeout(timer);return null;});
   }
 
-  function getHash(){
-    return localStorage.getItem(OVERRIDE_KEY)||DEFAULT_HASH;
+  function sha256hex(str){
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(buf){
+      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+    });
   }
 
-  function trySession(){
-    var h=getHash();
-    if(sessionStorage.getItem(AUTH_KEY)===h)return true;
-    return false;
-  }
+  /* 이미 이 탭에서 인증됐으면 게이트 생략 (원격 해시와 달라졌으면 다시 요구) */
+  var authed=sessionStorage.getItem(AUTH_KEY);
+  if(isHash(authed)&&authed===cachedHash())return;
 
   function showGate(){
-    var overlay=document.createElement('div');
-    overlay.id='pwOverlay';
-    overlay.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#fafaf9;font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    overlay.innerHTML='<div style="background:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 8px 32px rgba(0,0,0,.12);padding:36px 32px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:18px;text-align:center">'
-      +'<div style="font-size:28px">🐒</div>'
-      +'<div><div style="font-size:18px;font-weight:700;color:#1c1917;letter-spacing:-.02em">영아부 예배 안내 생성기</div>'
-      +'<div style="font-size:13px;color:#a8a29e;margin-top:4px">접근 비밀번호를 입력하세요</div></div>'
-      +'<input id="pwInput" type="password" placeholder="비밀번호" autocomplete="current-password" style="width:100%;padding:10px 13px;border:1px solid rgba(0,0,0,.13);border-radius:8px;font-size:15px;font-family:inherit;text-align:center;outline:none;box-sizing:border-box">'
-      +'<div id="pwErr" style="font-size:12px;color:#dc2626;min-height:16px"></div>'
-      +'<button id="pwBtn" style="background:#b45309;color:#fff;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer">확인</button>'
-      +'</div>';
-    document.body.appendChild(overlay);
-
-    function check(){
-      var pw=document.getElementById('pwInput').value;
-      crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)).then(function(buf){
-        var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
-        var activeHash=getHash();
-        if(hex===activeHash){
-          sessionStorage.setItem(AUTH_KEY,activeHash);
-          document.getElementById('pwOverlay').remove();
-        }else{
-          document.getElementById('pwErr').textContent='비밀번호가 올바르지 않습니다.';
-          document.getElementById('pwInput').value='';
-        }
-      });
-    }
-    document.getElementById('pwBtn').addEventListener('click',check);
-    document.getElementById('pwInput').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
-    setTimeout(function(){document.getElementById('pwInput')&&document.getElementById('pwInput').focus();},100);
-  }
-
-  /* raw URL로 config.json 읽기 (토큰 불필요) */
-  fetch(RAW_CONFIG+'?t='+Date.now())
-    .then(function(r){return r.ok?r.json():null;})
-    .then(function(cfg){
-      if(cfg&&cfg.pwHash&&cfg.pwHash.length===64){
-        localStorage.setItem(OVERRIDE_KEY,cfg.pwHash);
-      }
-      if(!trySession())showGate();
-    })
-    .catch(function(){if(!trySession())showGate();});
-})();
-</script>
-<script>
-(function(){
-  var NEW_HASH='12b408838e33f12bf8886792e6d44de0d9623e2bbf833b70f9f2e13fdf802706'; /* "0401" 의 SHA-256 해시값 */
-  var OVERRIDE_KEY='yab26pwHash';
-  var AUTH_KEY='yab26auth';
-  var RESET_FLAG='yab26forceReset_0401_20261102';
-  var FB_DB_URL='https://yab-notice-2026-default-rtdb.asia-southeast1.firebasedatabase.app';
-  var REMOTE_PW_URL=FB_DB_URL+'/config/pwHash.json';
-
-  var justReset=false;
-  if(!localStorage.getItem(RESET_FLAG)){
-    justReset=true;
-    localStorage.setItem(OVERRIDE_KEY,NEW_HASH);
-    sessionStorage.removeItem(AUTH_KEY);
-    localStorage.setItem(RESET_FLAG,'1');
-    try{
-      fetch(REMOTE_PW_URL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(NEW_HASH)});
-    }catch(e){}
-  }
-
-  var stored=localStorage.getItem(OVERRIDE_KEY);
-  if(!stored||stored.length!==64){
-    localStorage.setItem(OVERRIDE_KEY,NEW_HASH);
-  }
-
-  function getHash(){
-    return localStorage.getItem(OVERRIDE_KEY)||NEW_HASH;
-  }
-
-  function trySession(){
-    var h=getHash();
-    return sessionStorage.getItem(AUTH_KEY)===h;
-  }
-
-  var gateRendered=false;
-  function showGate(){
-    if(gateRendered)return;
-    gateRendered=true;
     var overlay=document.createElement('div');
     overlay.id='pwOverlay';
     overlay.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#fafaf9;font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -285,60 +211,36 @@ textarea{resize:vertical;min-height:72px}
     document.body.appendChild(overlay);
 
     var busy=false;
+    var errEl=document.getElementById('pwErr'),pwEl=document.getElementById('pwInput'),btnEl=document.getElementById('pwBtn');
     function check(){
       if(busy)return;
-      var pwEl=document.getElementById('pwInput');
-      var btnEl=document.getElementById('pwBtn');
       var pw=pwEl.value;
-      if(!pw){
-        document.getElementById('pwErr').textContent='비밀번호를 입력하세요.';
-        return;
-      }
-      if(!(window.crypto&&window.crypto.subtle)){
-        document.getElementById('pwErr').textContent='이 브라우저/연결에서는 보안 기능(HTTPS)이 필요합니다.';
-        return;
-      }
-      busy=true;
-      btnEl.textContent='확인 중…';
-      crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw)).then(function(buf){
-        var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
-        var activeHash=getHash();
-        busy=false;
-        btnEl.textContent='확인';
-        if(hex===activeHash){
-          sessionStorage.setItem(AUTH_KEY,activeHash);
-          var ov=document.getElementById('pwOverlay');
-          if(ov)ov.remove();
+      if(!pw){errEl.textContent='비밀번호를 입력하세요.';return;}
+      if(!(window.crypto&&window.crypto.subtle)){errEl.textContent='이 브라우저/연결에서는 보안 기능(HTTPS)이 필요합니다.';return;}
+      busy=true;btnEl.textContent='확인 중…';errEl.textContent='';
+      Promise.all([sha256hex(pw),fetchRemoteHash()]).then(function(r){
+        var hex=r[0],remote=r[1];
+        var active=remote||cachedHash();
+        if(remote)localStorage.setItem(OVERRIDE_KEY,remote);
+        /* 원격과 기본값 둘 중 하나와 일치하면 통과 (원격 조회 실패 시 기본값으로 대체) */
+        if(hex===active||(!remote&&hex===DEFAULT_HASH)){
+          sessionStorage.setItem(AUTH_KEY,active);
+          overlay.remove();
         }else{
-          document.getElementById('pwErr').textContent='비밀번호가 올바르지 않습니다.';
-          pwEl.value='';
-          pwEl.focus();
+          errEl.textContent='비밀번호가 올바르지 않습니다.';
+          pwEl.value='';pwEl.focus();
         }
       }).catch(function(){
-        busy=false;
-        btnEl.textContent='확인';
-        document.getElementById('pwErr').textContent='확인 중 오류가 발생했습니다. 다시 시도해주세요.';
-      });
+        errEl.textContent='확인 중 오류가 발생했습니다. 다시 시도해주세요.';
+      }).then(function(){busy=false;btnEl.textContent='확인';});
     }
-    document.getElementById('pwBtn').addEventListener('click',check);
-    document.getElementById('pwInput').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
-    setTimeout(function(){var el=document.getElementById('pwInput');if(el)el.focus();},100);
+    btnEl.addEventListener('click',check);
+    pwEl.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+    setTimeout(function(){pwEl.focus();},100);
   }
 
-  if(!trySession()){
-    showGate();
-  }
-
-  if(!justReset){
-    fetch(REMOTE_PW_URL+'?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){return r.ok?r.json():null;})
-      .then(function(remoteHash){
-        if(remoteHash&&typeof remoteHash==='string'&&remoteHash.length===64){
-          localStorage.setItem(OVERRIDE_KEY,remoteHash);
-        }
-      })
-      .catch(function(){});
-  }
+  /* 게이트가 보이기 전에 화면이 노출되지 않도록 body 준비 후 즉시 표시 */
+  showGate();
 })();
 </script>
 <div class="toast" id="toast"></div>
@@ -1031,7 +933,7 @@ async function clearAllHistory(){
 
 /* ── 비밀번호 변경 ── */
 const PW_OVERRIDE_KEY='yab26pwHash';
-const PW_DEFAULT_HASH='b85c65c827d834bb6e24fad6dde064ca12f2134f7334bdec269500619dd5ab08';
+const PW_DEFAULT_HASH='12b408838e33f12bf8886792e6d44de0d9623e2bbf833b70f9f2e13fdf802706'; /* 기본 비밀번호 해시 */
 
 async function getActiveHash(){
   if(GH.ok){
