@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>영아부 예배 안내 생성기 2026</title>
+<title>영아부 예배 안내 생성기 2027</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <link rel="preconnect" href="https://rsms.me/">
@@ -246,7 +246,7 @@ textarea{resize:vertical;min-height:72px}
 <div class="toast" id="toast"></div>
 
 <header class="topbar">
-  <h1>영아부 예배 안내 생성기 <span>2026</span></h1>
+  <h1>영아부 예배 안내 생성기 <span>2027</span></h1>
   <div class="tb-right">
     <button class="btn btn-g btn-s" onclick="openModal('pwChangeModal')">🔑 비밀번호 변경</button>
     <button class="btn btn-p btn-s" onclick="openModal('hwpModal')">
@@ -380,7 +380,7 @@ textarea{resize:vertical;min-height:72px}
 
     <div class="ntpl">
       <div class="ntpl-head">
-        <h3>미리보기 (10월 25일 기준)</h3>
+        <h3>미리보기 (10월 24일 기준)</h3>
         <button class="btn btn-g btn-s" onclick="updatePreview()">새로고침</button>
       </div>
       <div style="padding:16px 18px">
@@ -463,7 +463,7 @@ textarea{resize:vertical;min-height:72px}
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <strong>클릭하거나 파일을 드래그</strong>
         <p>.hwp 파일 지원</p>
-        <input id="hwpFile" type="file" accept=".hwp" style="display:none" onchange="handleHwpFile(event)">
+        <input id="hwpFile" type="file" style="display:none" onchange="handleHwpFile(event)">
       </div>
       <div id="hwpStatus" style="display:none"></div>
       <div id="hwpPreview" style="display:none">
@@ -484,82 +484,18 @@ const MN=['','1월','2월','3월','4월','5월','6월','7월','8월','9월','10�
 
 /* ── 기본 데이터 ── */
 const DEFAULT_S={
-  1:{hj:"보라 (조혜숙) / C조 (파랑1,2)",w:[
-    {d:4, h:"신년",   l:"별 보러 가자 (고후 4:18)",                  e:"반 편성",       p:"김명훈",  tp:""},
-    {d:11,h:"",       l:"순종이 곧 예배입니다 (삼상 15:22)",           e:"1,2월 생일축하",p:"박유미",  tp:""},
-    {d:18,h:"",       l:"14과 베드로가 고넬료에게 복음을 전했어요.",    e:"신체활동",      p:"장미화",  tp:""},
-    {d:25,h:"",       l:"15과 하나님이 사울을 세우셨어요.",             e:"성구암송",      p:"조혜숙",  tp:""},
-  ]},
-  2:{hj:"파랑2 (김정임) / B조 (초록,노랑)",w:[
-    {d:1, h:"",    l:"16과 안디옥 교회가 세워졌어요.",           e:"새찬양 배우기", p:"정윤재",  tp:"김정임"},
-    {d:8, h:"",    l:"17과 사울과 바나바를 보내셨어요.",          e:"공과체험(A)",   p:"신온리",  tp:"박복이"},
-    {d:15,h:"설날", l:"18과 바울은 감옥에서도 복음을 전했어요.", e:"명절",          p:"유나,유건",tp:"유정일"},
-    {d:22,h:"",    l:"19과 에베소 교회가 든든히 세워졌어요.",    e:"성구암송",      p:"오하임",  tp:"박현정"},
-  ]},
-  3:{hj:"파랑1 (신영하) / A조 (주황,빨강)",w:[
-    {d:1, h:"",        l:"20과 바울이 로마에서 복음을 전했어요.",    e:"3,4월 생일축하",p:"최승아",  tp:"강지선"},
-    {d:8, h:"",        l:"21과 하나님이 바르다고 여겨주세요.",       e:"신체활동",      p:"오서준",  tp:"신혜연"},
-    {d:15,h:"",        l:"22과 우리는 빛의 자녀예요.",               e:"요리활동",      p:"하빈,하겸",tp:"김여진"},
-    {d:22,h:"",        l:"23과 우리는 하나님의 사랑을 받았어요.",    e:"공과체험(B)",   p:"오유진",  tp:"신영하"},
-    {d:29,h:"종려주일", l:"24과 예수님은 다시 오세요.",              e:"성구암송",      p:"심유하",  tp:"노규훈"},
-  ]},
-  4:{hj:"초록 (박복이) / C조 (파랑1,2)",w:[
-    {d:5, h:"부활주일",l:"부활주일 설교",                        e:"부활절",      p:"박지은",  tp:"최승희"},
-    {d:12,h:"",        l:"1과 최고예요! 하나님이 만드신 세상",   e:"재능기부",    p:"예담,예은",tp:"김명훈"},
-    {d:19,h:"",        l:"2과 특별해요! 하나님을 닮은 나",       e:"공과체험(C)", p:"오예온",  tp:"박유미"},
-    {d:26,h:"",        l:"3과 불순종은 안 돼요!",                e:"성구암송",    p:"엘림,서엘",tp:"장미화"},
-  ]},
-  5:{hj:"노랑 (신혜연) / B조 (빨강,노랑)",w:[
-    {d:3, h:"어린이주일",l:"어린이 주일 주제 설교",   e:"5,6월 생일축하 신체활동",   p:"노지아",  tp:"조혜숙"},
-    {d:10,h:"어버이주일",l:"어버이 주일 주제 설교",   e:"어버이주일행사 야외예배",   p:"이도윤",  tp:"김정임"},
-    {d:17,h:"",          l:"4과 점점 커지는 죄",       e:"재능기부(부장)",            p:"유주,유안",tp:"박복이"},
-    {d:24,h:"",          l:"5과 구원의 방주가 둥둥!",  e:"공과체험(방주)",            p:"이유정",  tp:"유정일"},
-    {d:31,h:"",          l:"6과 무지개 약속",          e:"성구암송",                  p:"박하온",  tp:"박현정"},
-  ]},
-  6:{hj:"주황 (장미화) / A조 (주황,초록)",w:[
-    {d:7, h:"",l:"7과 우리 하나님이 가장 높은 하나님!",  e:"미니올림픽",   p:"시우,현우",tp:"강지선"},
-    {d:14,h:"",l:"8과 하나님의 약속을 믿고 떠나요.",     e:"공과체험(A)",  p:"박유주",  tp:"신혜연"},
-    {d:21,h:"",l:"9과 별처럼 많은 자손을 약속하셨어요.", e:"꽃꽂이",       p:"노시훈",  tp:"김여진"},
-    {d:28,h:"",l:"10과 아브라함이 얻은 웃음, 이삭!",    e:"성구암송",     p:"정윤재",  tp:"신영하"},
-  ]},
-  7:{hj:"보라 (조혜숙) / C조 (파랑1,2)",w:[
-    {d:5, h:"맥추감사",l:"영아부 여름성경학교",               e:"성경학교연계1",  p:"신온리",  tp:"노규훈"},
-    {d:12,h:"",        l:"영아부 여름성경학교(11일_성극)",     e:"성경학교연계2",  p:"유나,유건",tp:"최승희"},
-    {d:19,h:"",        l:"11과 무엇이든 순종해요.",           e:"7,8월 생일축하", p:"오하임",  tp:"김명훈"},
-    {d:26,h:"",        l:"12과 야곱! 바로 너야",              e:"성구암송",       p:"최승아",  tp:"박유미"},
-  ]},
-  8:{hj:"파랑2 (김정임) / B조 (초록,노랑)",w:[
-    {d:2, h:"",l:"13과 괜찮아, 야곱! 하나님이 지켜주실 거야",    e:"반별 찬양대회",p:"오서준",  tp:"장미화"},
-    {d:9, h:"",l:"14과 무엇이든 순종해요.",                       e:"재능기부",     p:"하빈,하겸",tp:"조혜숙"},
-    {d:16,h:"",l:"15과 꿈꾸는 요셉! 하나님의 계획이 있어",       e:"미술활동",     p:"오유진",  tp:"김정임"},
-    {d:23,h:"",l:"16과 힘을 내, 요셉! 하나님이 함께하실 거야",   e:"공과체험(B)",  p:"심유하",  tp:"박복이"},
-    {d:30,h:"",l:"17과 요셉! 선하게 이루어진 하나님의 계획이야", e:"성구암송",     p:"박지은",  tp:"유정일"},
-  ]},
-  9:{hj:"파랑1 (신영하) / A조 (주황,빨강)",w:[
-    {d:6, h:"",l:"18과 약속대로 민족이 된 열두 아들",  e:"9,10월 생일축하",p:"예담,예은",tp:"박현정"},
-    {d:13,h:"",l:"19과 하나님이 준비하신 아기",         e:"요리활동",       p:"오예온",  tp:"강지선"},
-    {d:20,h:"",l:"20과 누가 참하나님일까?",             e:"공과체험(C)",    p:"엘림,서엘",tp:"신혜연"},
-    {d:27,h:"",l:"21과 하나님의 놀라운 능력",          e:"성구암송",       p:"노지아",  tp:"김여진"},
-  ]},
-  10:{hj:"초록 (박복이) / C조 (파랑1,2)",w:[
-    {d:4, h:"추석",    l:"22과 하나님의 계명을 지켜요.",   e:"명절놀이",      p:"이도윤",  tp:"신영하"},
-    {d:11,h:"",         l:"23과 하나님을 성막에서 만나요.", e:"초대장 만들기", p:"유주,유안",tp:"노규훈"},
-    {d:18,h:"전도축제", l:"전도 축제 말씀",               e:"가을음악회",    p:"이유정",  tp:"최승희"},
-    {d:25,h:"",         l:"24과 예수님 때문에 거룩해요.",  e:"성구암송",      p:"박하온",  tp:"김명훈"},
-  ]},
-  11:{hj:"노랑 (신혜연) / B조 (초록,노랑)",w:[
-    {d:1, h:"",        l:"1과 가나안 땅을 살펴보고 왔어요.", e:"11,12월생일축하",p:"시우,현우",tp:"박유미"},
-    {d:8, h:"",        l:"2과 하나님의 말씀을 지켜요.",      e:"꽃꽂이",         p:"박유주",  tp:"장미화"},
-    {d:15,h:"추수감사", l:"추수감사절 주제 설교",            e:"추수감사절행사", p:"노시훈",  tp:"조혜숙"},
-    {d:22,h:"",        l:"3과 요단 강을 건넜어요.",          e:"공과체험(A)",    p:"정윤재",  tp:"김정임"},
-    {d:29,h:"",        l:"4과 여리고 성이 무너졌어요.",      e:"성구암송",       p:"신온리",  tp:"박복이"},
-  ]},
-  12:{hj:"주황 (장미화) / A조 (주황,빨강)",w:[
-    {d:6, h:"",        l:"5과 하나님만 섬길 것을 약속했어요.", e:"성탄만들기",     p:"유나,유건",tp:"유정일"},
-    {d:13,h:"",        l:"6과 하나님이 구원하세요.",           e:"성탄찬양배우기", p:"오하임",  tp:"박현정"},
-    {d:20,h:"성탄",    l:"성탄절 주제 설교",                  e:"성탄파티",       p:"최승아",  tp:"강지선"},
-    {d:27,h:"송구영신", l:"송구영신 주제 설교",               e:"수료식",         p:"김명훈",  tp:""},
-  ]},
+  1:{"hj":"보라2 (박현정) / (보라1,2)","w":[{"d":3,"h":"신년","l":"주일 말씀","e":"반 편성","p":"김명훈","tp":""},{"d":10,"h":"","l":"주일 말씀","e":"과자파티","p":"박유미","tp":""},{"d":17,"h":"","l":"1과 하나님 나라가 시작되었어요","e":"1,2월 생일축하","p":"김정임","tp":""},{"d":24,"h":"","l":"2과 하나님께서 사람에게 세상을 맡기셨어요","e":"신체활동","p":"장미화","tp":""},{"d":31,"h":"","l":"3과 하나님의 말씀대로 살아야 해요","e":"성구암송","p":"신혜연","tp":""}]},
+  2:{"hj":"보라1 (조혜숙) / (파랑,초록)","w":[{"d":7,"h":"설날","l":"4과 복음을 약속해 주셨어요","e":"명절","p":"심유하 부모님","tp":"조혜숙"},{"d":14,"h":"","l":"5과 노아에게 복을 주셨어요","e":"요리(초코렛)","p":"오유진 부모님","tp":"박현정"},{"d":21,"h":"","l":"6과 하나님께서 사람들을 흩으셨어요","e":"공과체험(A)","p":"하빈,하겸 부모님","tp":"강지선"},{"d":28,"h":"","l":"7과 아브람이 복의 통로가 되었어요","e":"성구암송","p":"황준우 부모님","tp":"김여진"}]},
+  3:{"hj":"파랑 (신혜연) / (노랑,주황)","w":[{"d":7,"h":"","l":"8과 하나님께서 올바르게 다스리세요","e":"3,4월 생일축하","p":"오예온 부모님","tp":"김가은"},{"d":14,"h":"","l":"9과 하나님께서 준비하셨어요","e":"신체활동","p":"예담,예음,예안 부모님","tp":"유정일"},{"d":21,"h":"종려주일","l":"예수님께서 나의 죄를 대신하여 죽으셨어요","e":"성구암송","p":"박지은 부모님","tp":"김명훈"},{"d":28,"h":"부활주일","l":"예수님께서 다시 살아나셨어요","e":"부활절 행사","p":"지호,준호 부모님","tp":"라혜정"}]},
+  4:{"hj":"초록 (장미화) / (빨강,보라2)","w":[{"d":4,"h":"","l":"10과 하나님께서 새롭게 변화시키세요","e":"요리활동","p":"유주,유안 부모님","tp":"박유미"},{"d":11,"h":"","l":"11과 하나님께서 함께하세요","e":"재능기부(영하)","p":"이도윤 부모님","tp":"김정임"},{"d":18,"h":"","l":"12과 하나님께서 나를 인도하세요","e":"새율동 배우기","p":"한도진 부모님","tp":"장미화"},{"d":25,"h":"","l":"13과 모세를 부르셨어요","e":"성구암송","p":"조재형 부모님","tp":"신혜연"}]},
+  5:{"hj":"노랑 (김정임) / (보라1,파랑)","w":[{"d":2,"h":"어린이 주일","l":"어린이 주일 주제 설교","e":"야외예배","p":"김시우 부모님","tp":"조혜숙"},{"d":9,"h":"어버이 주일","l":"어버이 주일 주제 설교","e":"어버이주일행사 5,6월 생일축하","p":"정유건 부모님","tp":"박현정"},{"d":16,"h":"","l":"14과 어린 양으로 구원하셨어요","e":"재능기부(부장)","p":"박하온 부모님","tp":"강지선"},{"d":23,"h":"","l":"15과 거룩한 백성이 되어요","e":"신체활동","p":"이유정 부모님","tp":"김여진"},{"d":30,"h":"","l":"16과 언제나 용서하세요","e":"성구암송","p":"윤지아 부모님","tp":"김가은"}]},
+  6:{"hj":"주황 (박유미) / (초록,노랑)","w":[{"d":6,"h":"","l":"17과 오직 하나님만 믿어요","e":"미니올림픽","p":"박유주 부모님","tp":"유정일"},{"d":13,"h":"","l":"18과 주일에는 꼭! 예배해요","e":"공과체험(B)","p":"전이솔 부모님","tp":"김명훈"},{"d":20,"h":"","l":"19과 탐내지 않아요","e":"꽃꽂이","p":"이이든 부모님","tp":"라혜정"},{"d":27,"h":"","l":"20과 하나님의 방법대로 예배해요","e":"성구암송","p":"윤지윤 부모님","tp":"박유미"}]},
+  7:{"hj":"빨강 (라혜정) / (주황,빨강)","w":[{"d":4,"h":"맥추 감사","l":"영아부 여름성경학교","e":"성경학교연계1","p":"전안나 부모님","tp":"김정임"},{"d":11,"h":"","l":"영아부 여름성경학교(10일_성극)","e":"성경학교연계2","p":"오서인 부모님","tp":"장미화"},{"d":18,"h":"","l":"21과 하나님의 약속을 믿어요","e":"7,8월 생일축하","p":"노시훈 부모님","tp":"신혜연"},{"d":25,"h":"","l":"22과 하나님의 말씀을 사랑해요","e":"성구암송","p":"김현우 부모님","tp":"조혜숙"}]},
+  8:{"hj":"보라2 (박현정) / (보라1,2)","w":[{"d":1,"h":"","l":"23과 약속의 말씀을 읽고 지켜야 해요","e":"반별 찬양대회","p":"심유하 부모님","tp":"박현정"},{"d":8,"h":"","l":"24과 하나님의 말씀을 따라가요","e":"재능기부","p":"오유진 부모님","tp":"강지선"},{"d":15,"h":"","l":"25과 이웃과 한 약속을 지켜요","e":"미술활동","p":"하빈,하겸 부모님","tp":"김여진"},{"d":22,"h":"","l":"26과 끝까지 하나님을 선택해요","e":"공과체험(C)","p":"황준우 부모님","tp":"김가은"},{"d":29,"h":"","l":"27과 하나님과 하나님이 하신 일을 알아야 해요","e":"성구암송","p":"오예온 부모님","tp":"유정일"}]},
+  9:{"hj":"보라1 (조혜숙) / (파랑,초록)","w":[{"d":5,"h":"","l":"28과 하나님의 능력을 의지해요","e":"9,10월 생일축하","p":"예담,예음,예안 부모님","tp":"김명훈"},{"d":12,"h":"추석","l":"29과 하나님이 나의 주인이심을 고백해요","e":"명절놀이","p":"박지은 부모님","tp":"라혜정"},{"d":19,"h":"","l":"30과 하나님이 나의 주인이심을 보여줘요","e":"요리활동","p":"지호,준호 부모님","tp":"박유미"},{"d":26,"h":"","l":"31과 하나님 앞에 마음을 다해 기도해요","e":"성구암송","p":"유주,유안 부모님","tp":"김정임"}]},
+  10:{"hj":"파랑 (신혜연) / (노랑,주황)","w":[{"d":3,"h":"","l":"32과 하나님의 뜻을 잘 듣고 전해요","e":"신체활동","p":"이도윤 부모님","tp":"장미화"},{"d":10,"h":"","l":"33과 내 마음에 하나님만 모셔요","e":"초대장 만들기","p":"한도진 부모님","tp":"신혜연"},{"d":17,"h":"전도 축제","l":"전도 축제 말씀","e":"가을음악회","p":"조재형 부모님","tp":"조혜숙"},{"d":24,"h":"","l":"34과 하나님 말씀에 그대로 순종해요","e":"공과체험(A)","p":"김시우 부모님","tp":"박현정"},{"d":31,"h":"","l":"35과 하나님은 우리의 마음을 보세요","e":"성구암송","p":"정유건 부모님","tp":"강지선"}]},
+  11:{"hj":"초록 (장미화) / (빨강,보라2)","w":[{"d":7,"h":"","l":"36과 여호와의 이름을 의지해요","e":"11,12월생일축하","p":"박하온 부모님","tp":"김여진"},{"d":14,"h":"","l":"37과 하나님의 일하심을 기다려요","e":"꽃꽂이","p":"이유정 부모님","tp":"김가은"},{"d":21,"h":"추수 감사","l":"하나님께 감사해요","e":"추수감사절행사","p":"윤지아 부모님","tp":"유정일"},{"d":28,"h":"","l":"38과 다윗의 집에 영원한 약속을 주셨어요","e":"성구암송","p":"박유주 부모님","tp":"김명훈"}]},
+  12:{"hj":"노랑 (김정임) / (보라1,파랑)","w":[{"d":5,"h":"","l":"39과 하나님의 은총을 베풀어요","e":"성탄만들기","p":"전이솔 부모님","tp":"라혜정"},{"d":12,"h":"","l":"40과 죄를 인정하고 돌아서요","e":"성탄찬양배우기","p":"이이든 부모님","tp":"박유미"},{"d":19,"h":"성탄","l":"예수님이 베들레헴에 아기로 오셨어요","e":"성탄파티","p":"윤지윤 부모님","tp":"김정임"},{"d":26,"h":"송구 영신","l":"송구영신 주제 설교","e":"수료식","p":"김명훈","tp":""}]}
 };
 
 const DEFAULT_TPL={
@@ -578,8 +514,8 @@ const DEFAULT_TPL={
 
 let S=loadS(), TPL=loadTpl(), editMonth=1, parsedHwp=null;
 
-function loadS(){try{const v=localStorage.getItem('yab26s');if(v)return JSON.parse(v);}catch{}return JSON.parse(JSON.stringify(DEFAULT_S));}
-function saveS(){try{localStorage.setItem('yab26s',JSON.stringify(S));}catch{}}
+function loadS(){try{const v=localStorage.getItem('yab27s2');if(v)return JSON.parse(v);}catch{}return JSON.parse(JSON.stringify(DEFAULT_S));}
+function saveS(){try{localStorage.setItem('yab27s2',JSON.stringify(S));}catch{}}
 function loadTpl(){
   try{
     const v=localStorage.getItem('yab26tpl');
@@ -609,7 +545,7 @@ function saveTpl(){
 function parseHJ(hj){
   const[left='',right='']=(hj||'').split('/').map(s=>s.trim());
   const m=left.match(/^(.+?)\s*\(([^)]+)\)$/);
-  return{color:m?m[1].trim():left,person:m?m[2].trim():'',jeong:right};
+  return{color:(m?m[1].trim():left)||'—',person:m?m[2].trim():'',jeong:right};
 }
 
 /* ── 탭 전환 ── */
@@ -636,7 +572,7 @@ function buildSelect(){
     for(const wk of md.w){
       const op=document.createElement('option');
       op.value=`${m}-${wk.d}`;
-      op.textContent=`2026년 ${m}월 ${wk.d}일${wk.h?' ['+wk.h+']':''}`;
+      op.textContent=`2027년 ${m}월 ${wk.d}일${wk.h?' ['+wk.h+']':''}`;
       og.appendChild(op);
     }
     sel.appendChild(og);
@@ -660,8 +596,8 @@ function renderGuide(val){
   const{color,person,jeong}=parseHJ(md.hj);
   const notice=document.getElementById('noticeInput').value.trim();
 
-  const vars={연도:2026,월:m,일:d,기도:wk.p||'—',교사회기도:wk.tp||'—',헌금색:color,헌금담당:person,공과:wk.l||'—',정리:jeong||'—','3부':wk.e||'—',절기:wk.h};
-  document.getElementById('pill').textContent=`2026년 ${m}월 ${d}일 (${SUP[wi]}주)`;
+  const vars={연도:2027,월:m,일:d,기도:wk.p||'—',교사회기도:wk.tp||'—',헌금색:color,헌금담당:person,공과:wk.l||'—',정리:jeong||'—','3부':wk.e||'—',절기:wk.h};
+  document.getElementById('pill').textContent=`2027년 ${m}월 ${d}일 (${SUP[wi]}주)`;
   document.getElementById('ctitle').textContent=fillTpl(TPL.title,vars);
 
   const ht=document.getElementById('htag');
@@ -859,8 +795,8 @@ async function saveHistory(){
   const dateVal=document.getElementById('dateSelect').value;
   if(!dateVal)return;
   const[ms,ds]=dateVal.split('-');
-  const key=`2026-${ms.padStart(2,'0')}-${ds.padStart(2,'0')}`;
-  const label=`2026년 ${ms}월 ${ds}일`;
+  const key=`2027-${ms.padStart(2,'0')}-${ds.padStart(2,'0')}`;
+  const label=`2027년 ${ms}월 ${ds}일`;
   const arr=loadHistory();
   const existing=arr.findIndex(h=>h.key===key);
   const entry={key,label,text,savedAt:new Date().toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})};
@@ -1090,12 +1026,12 @@ function renderNoticeTpl(){
 
 function updatePreview(){
   saveTpl();
-  const m=10,d=25;
+  const m=10,d=24;
   const md=S[m];const wk=md?.w.find(w=>w.d===d)||md?.w[md.w.length-1];
   if(!wk)return;
   const wi=md.w.indexOf(wk);
   const{color,person,jeong}=parseHJ(md.hj);
-  const vars={연도:2026,월:m,일:d,기도:wk.p||'—',교사회기도:wk.tp||'—',헌금색:color,헌금담당:person,공과:wk.l||'—',정리:jeong||'—','3부':wk.e||'—',절기:wk.h};
+  const vars={연도:2027,월:m,일:d,기도:wk.p||'—',교사회기도:wk.tp||'—',헌금색:color,헌금담당:person,공과:wk.l||'—',정리:jeong||'—','3부':wk.e||'—',절기:wk.h};
 
   let txt=fillTpl(TPL.title,vars);
   if(wk.h)txt+=` (${wk.h})`;txt+='\n\n';
@@ -1119,7 +1055,7 @@ function resetTpl(){
 /* ── HWP 업로드 & 파싱 ── */
 function handleDrop(e){
   e.preventDefault();document.getElementById('upzone').classList.remove('drag');
-  const f=e.dataTransfer.files[0];if(f?.name.endsWith('.hwp'))readHwpFile(f);
+  const f=e.dataTransfer.files[0];if(f)readHwpFile(f);
 }
 function handleHwpFile(e){const f=e.target.files[0];if(f)readHwpFile(f);e.target.value='';}
 
@@ -1143,16 +1079,16 @@ async function processHwp(buf,fname){
       status.className='parse-result err';status.textContent='❌ HWP 파일을 인식할 수 없습니다 (OLE 서명 불일치)';return;
     }
 
-    const texts=await extractHwpTokens(bytes);
-    if(!texts.length){
+    const tables=await readHwpTables(bytes);
+    if(!tables.length){
       status.className='parse-result err';status.textContent='❌ 텍스트를 추출하지 못했습니다.';return;
     }
 
-    const parsed=parseHwpSchedule(texts);
+    const parsed=parseHwpSchedule(tables);
     if(!parsed||Object.keys(parsed).length<3){
       status.className='parse-result err';
       status.textContent='⚠️ 일정 구조를 인식하지 못했습니다. 아래 추출된 토큰을 확인하고 일정 편집 탭에서 수동으로 입력하세요.';
-      rawEl.value=texts.join('\n');preview.style.display='block';return;
+      rawEl.value=tables.flat().map(c=>c.lines.join(' ')).join('\n');preview.style.display='block';return;
     }
 
     parsedHwp=parsed;
@@ -1174,269 +1110,120 @@ async function processHwp(buf,fname){
   }
 }
 
-async function extractHwpTokens(bytes){
-  const FAT_OFF=76;
-  const sectorSize=1<<(bytes[30]|(bytes[31]<<8));
-  function readSector(n){const off=(n+1)*sectorSize;return bytes.slice(off,off+sectorSize);}
-
-  function readUint32LE(arr,off){
-    return (arr[off]|(arr[off+1]<<8)|(arr[off+2]<<16)|((arr[off+3]&0x7F)<<24))>>>0;
-  }
-
-  function readFAT(){
-    const count=readUint32LE(bytes,44);
-    const fat=[];
-    for(let i=0;i<Math.min(count,109);i++){
-      const s=readUint32LE(bytes,FAT_OFF+i*4);
-      if(s>=0xFFFFFFFB)continue;
-      const sec=readSector(s);
-      for(let j=0;j<sectorSize/4;j++)fat.push(readUint32LE(sec,j*4));
-    }
-    return fat;
-  }
-
-  function chainSectors(start,fat){
-    const chain=[];let cur=start;
-    while(cur<0xFFFFFFFB&&chain.length<4096){chain.push(cur);cur=fat[cur]??0xFFFFFFFE;}
-    return chain;
-  }
-
-  /* OLE 디렉토리 전체 항목 목록 반환 (이름→{start,size,childId} 맵) */
-  function readAllDirEntries(rootSec,fat){
-    const map={};
-    const chain=chainSectors(rootSec,fat);
-    for(const s of chain){
-      const sec=readSector(s);
-      for(let i=0;i<sectorSize/128;i++){
-        const base=i*128;
-        const nlen=sec[base+64]|(sec[base+65]<<8);
-        if(nlen<2||nlen>64)continue;
-        let ename='';
-        for(let j=0;j<(nlen-2)/2;j++)ename+=String.fromCharCode(sec[base+j*2]|(sec[base+j*2+1]<<8));
-        if(!ename)continue;
-        const start=readUint32LE(sec,base+116);
-        const size=readUint32LE(sec,base+120);
-        const childId=readUint32LE(sec,base+76);  // sibling/child IDs for tree traversal (unused here)
-        map[ename]={start,size,childId};
+/* ── HWP(5.0) 읽기: OLE 컨테이너 → 본문 압축 해제 → 표 셀 단위 파싱 ── */
+/* raw deflate 해제 (뒤에 붙는 여분 바이트는 무시) */
+function inflateRaw(src){
+  let pos=0,buf=0,cnt=0;const out=[];
+  const bits=n=>{while(cnt<n){if(pos>=src.length)throw new Error('압축 데이터가 손상되었습니다');buf|=src[pos++]<<cnt;cnt+=8;}const v=buf&((1<<n)-1);buf>>>=n;cnt-=n;return v;};
+  const tree=lens=>{const count=Array(16).fill(0),off=Array(16).fill(0),sym=[];for(const l of lens)count[l]++;count[0]=0;for(let i=1;i<16;i++)off[i]=off[i-1]+count[i-1];lens.forEach((l,s)=>{if(l)sym[off[l]++]=s;});return{count,sym};};
+  const read=t=>{let code=0,first=0,index=0;for(let l=1;l<16;l++){code|=bits(1);const c=t.count[l];if(code-first<c)return t.sym[index+code-first];index+=c;first=(first+c)<<1;code<<=1;}throw new Error('압축 코드 오류');};
+  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  let last=0;
+  while(!last){
+    last=bits(1);const type=bits(2);
+    if(type===0){buf=0;cnt=0;let n=src[pos]|(src[pos+1]<<8);pos+=4;while(n--)out.push(src[pos++]);continue;}
+    if(type===3)throw new Error('압축 형식 오류');
+    let lit,dist;
+    if(type===1){lit=tree(Array.from({length:288},(_,i)=>i<144?8:i<256?9:i<280?7:8));dist=tree(Array(30).fill(5));}
+    else{
+      const hl=bits(5)+257,hd=bits(5)+1,hc=bits(4)+4,cl=Array(19).fill(0),order=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+      for(let i=0;i<hc;i++)cl[order[i]]=bits(3);
+      const ct=tree(cl),lens=[];
+      while(lens.length<hl+hd){
+        const s=read(ct);if(s<16){lens.push(s);continue;}
+        const v=s===16?lens[lens.length-1]:0;let r=s===16?3+bits(2):s===17?3+bits(3):11+bits(7);while(r--)lens.push(v);
       }
+      lit=tree(lens.slice(0,hl));dist=tree(lens.slice(hl));
     }
-    return map;
-  }
-
-  try{
-    const fat=readFAT();
-    /* Bug2 수정: bytes[48~51] 4바이트 올바르게 읽기 */
-    const rootStart=readUint32LE(bytes,48);
-
-    /* Bug3 수정: 디렉토리 전체를 한 번에 읽어 BodyText와 Section0 모두 탐색 */
-    const dirMap=readAllDirEntries(rootStart,fat);
-
-    /* Section0 우선 (BodyText 하위든 Root 하위든 이름만 맞으면 OK) */
-    let entry=dirMap['Section0']||dirMap['BodyText']||null;
-    let rawBytes=null;
-
-    if(entry&&entry.start<0xFFFFFFFB){
-      const chain=chainSectors(entry.start,fat);
-      const parts=chain.map(s=>readSector(s));
-      const total=parts.reduce((a,b)=>a+b.length,0);
-      const merged=new Uint8Array(total);
-      let off=0;for(const p of parts){merged.set(p,off);off+=p.length;}
-      rawBytes=merged.slice(0,Math.min(entry.size,merged.length));
-    }
-
-    if(!rawBytes){rawBytes=bytes;}
-
-    /* HWP 레코드 기반 정밀 파싱: tag_id=67(PARA_TEXT) 추출 */
-    let decompressed;
-    try{
-      const ds=new DecompressionStream('deflate-raw');
-      const writer=ds.writable.getWriter();
-      const reader=ds.readable.getReader();
-      writer.write(rawBytes);writer.close();
-      const chunks=[];
-      while(true){const{done,value}=await reader.read();if(done)break;chunks.push(value);}
-      const total=chunks.reduce((a,b)=>a+b.length,0);
-      decompressed=new Uint8Array(total);
-      let p=0;for(const c of chunks){decompressed.set(c,p);p+=c.length;}
-    }catch{decompressed=rawBytes;}
-
-    return extractHwpParaTexts(decompressed);
-  }catch{
-    return [];  /* 파싱 실패 시 빈 배열 → processHwp에서 오류 처리 */
-  }
-}
-
-/* ── HWP 본문 압축 해제 후 HWPTAG_PARA_TEXT(tag_id=67) 레코드 추출 ── */
-function extractHwpParaTexts(decompressed){
-  /* HWP 레코드 구조: 4바이트 헤더 [tag_id:10 | level:10 | size:12]
-     size==0xFFF 이면 다음 4바이트가 실제 크기 */
-  const body=decompressed;
-  const u32=new DataView(body.buffer||body);
-  const tokens=[];
-  let i=0;
-  while(i+4<=body.length){
-    const hdr=u32.getUint32(i,true);
-    const tagId=hdr&0x3FF;
-    let size=(hdr>>>20)&0xFFF;
-    i+=4;
-    if(size===0xFFF){if(i+4>body.length)break;size=u32.getUint32(i,true);i+=4;}
-    const data=body.slice(i,i+size);
-    i+=size;
-    if(tagId===67&&size>=2){  /* HWPTAG_PARA_TEXT */
-      const txt=new TextDecoder('utf-16-le',{fatal:false}).decode(data)
-        /* 줄바꿈은 공백으로, 나머지 제어문자 제거 */
-        .replace(/[\r\n\t]+/g,' ')
-        .replace(/[\u0001-\u001F\uFFFD]/g,'').trim();
-      if(txt.length>0)tokens.push(txt);
+    for(let s=read(lit);s!==256;s=read(lit)){
+      if(s<256){out.push(s);continue;}
+      let len=LB[s-257]+bits(LE[s-257]);const d=read(dist);const back=DB[d]+bits(DE[d]);
+      while(len--)out.push(out[out.length-back]);
     }
   }
-  return tokens;
+  return Uint8Array.from(out);
 }
-
-/* ── 절기 합성: 두 토큰으로 쪼개진 절기를 하나로 합침 ── */
-const HOLIDAY_PAIRS={
-  '종려':'종려주일','맥추':'맥추감사','추수':'추수감사','송구':'송구영신',
-  '어린이':'어린이주일','어버이':'어버이주일','전도':'전도축제','부활':'부활주일',
-};
-const HOLIDAY_SINGLE=new Set([
-  '신년','설날','추석','성탄',
-  '맥추감사','추수감사','종려주일','부활주일',
-  '어린이주일','어버이주일','전도축제','송구영신',
-]);
-
-function mergeHolidayTokens(tokens){
-  const out=[];
-  for(let i=0;i<tokens.length;i++){
-    const t=tokens[i];
-    if(HOLIDAY_PAIRS[t]&&i+1<tokens.length){
-      const next=tokens[i+1];
-      if(['주일','감사','영신','축제'].includes(next)){
-        out.push(t+next);i++;continue;
-      }
-    }
-    out.push(t);
+function readOle(b){
+  const dv=new DataView(b.buffer,b.byteOffset,b.byteLength), u=o=>dv.getUint32(o,true);
+  const ss=1<<dv.getUint16(30,true), sector=n=>b.subarray((n+1)*ss,(n+2)*ss);
+  const END=0xFFFFFFFA;
+  const difat=[];
+  for(let i=0;i<109;i++)difat.push(u(76+i*4));
+  for(let s=u(68),g=0;s<END&&g<1000;g++){const o=(s+1)*ss;for(let i=0;i<ss/4-1;i++)difat.push(u(o+i*4));s=u(o+ss-4);}
+  const toU32=a=>{const v=new DataView(a.buffer,a.byteOffset,a.byteLength),r=[];for(let i=0;i+4<=a.length;i+=4)r.push(v.getUint32(i,true));return r;};
+  const fat=difat.filter(s=>s<END).flatMap(s=>toU32(sector(s)));
+  const join=p=>{const r=new Uint8Array(p.reduce((n,x)=>n+x.length,0));let o=0;for(const x of p){r.set(x,o);o+=x.length;}return r;};
+  const chain=(s,table,get)=>{const p=[];while(s<END&&p.length<200000){p.push(get(s));s=table[s];}return join(p);};
+  const dir=chain(u(48),fat,sector), dd=new DataView(dir.buffer), ent=[];
+  for(let o=0;o+128<=dir.length;o+=128){
+    const len=dd.getUint16(o+64,true);let name='';
+    for(let j=0;j<len-2;j+=2)name+=String.fromCharCode(dd.getUint16(o+j,true));
+    ent.push({name,start:dd.getUint32(o+116,true),size:dd.getUint32(o+120,true)});
   }
-  return out;
+  const mini=chain(ent[0].start,fat,sector), mfat=toU32(chain(u(60),fat,sector));
+  return name=>{
+    const e=ent.find(x=>x.name===name);if(!e)return null;
+    const d=e.size<u(56)?chain(e.start,mfat,n=>mini.subarray(n*64,n*64+64)):chain(e.start,fat,sector);
+    return d.slice(0,e.size);
+  };
 }
-
-/* ── 이름 판별: 2~7자 순한글(콤마 허용) ── */
-const PERSON_STOP=['과','설교','주일','절기','학교','행사','활동','기부','생일','암송',
-  '편성','체험','올림픽','배우기','공지','만들기','찬양대회','찬양배우기',
-  '꽃꽂이','야외예배','명절','수료','파티','연계','성극','성경','기념','음악회',
-  '부활절','재능','올림픽'];
-function isPersonName(s){
-  if(!s)return false;
-  const t=s.trim();
-  if(t.length<2||t.length>7)return false;
-  if(/[0-9_]/.test(t))return false;
-  if(PERSON_STOP.some(k=>t.includes(k)))return false;
-  return /^[가-힣,]+$/.test(t);
+function paraText(d){
+  let t='';
+  for(let i=0;i+1<d.length;i+=2){
+    const c=d[i]|(d[i+1]<<8);
+    if(c>=32)t+=String.fromCharCode(c);
+    else if(c===10||c===13||c===9||c===30||c===31)t+=' ';
+    else if(c!==0&&!(c>=24))i+=14; /* 표·개체 등 확장 제어문자는 8글자 차지 */
+  }
+  return t.trim();
 }
-
-/* ── 헌금/정리조 색상 목록 ── */
-const HJ_COLORS=['보라','파랑','초록','노랑','주황','빨강'];
-function isHjColor(s){return HJ_COLORS.some(c=>s.startsWith(c));}
-
-/* ── 실제 토큰 순서 기반 스케줄 파서 ──
-   실제 HWP(260426) 토큰 순서:
-   [월] [일] [?절기] [공과|설교] [행사(3부)] [기도] [?교사기도]
-        첫 주차 직후: [헌금색] [(담당)] / [조] [(멤버)]
-   ※ 절기가 없으면: [일] [공과] [행사] [기도] [?교사기도]
-   ※ 공과가 없으면: [일] [절기] [행사] [기도] [?교사기도]
-*/
-function parseHwpSchedule(rawTokens){
-  const tokens=mergeHolidayTokens(rawTokens);
+async function readHwpTables(bytes){
+  const stream=readOle(bytes), head=stream('FileHeader');
+  if(!head)throw new Error('한글 5.0 형식(.hwp)이 아닙니다');
+  if(head[36]&2)throw new Error('암호가 걸린 파일입니다');
+  if(head[36]&4)throw new Error('배포용 문서는 읽을 수 없습니다');
+  const tables=[];
+  for(let n=0;;n++){
+    let d=stream('Section'+n);if(!d)break;
+    if(head[36]&1)d=inflateRaw(d);
+    const v=new DataView(d.buffer,d.byteOffset,d.byteLength);
+    let i=0,table=null,cell=null,level=0;
+    while(i+4<=d.length){
+      const h=v.getUint32(i,true);i+=4;
+      const tag=h&1023,lv=(h>>>10)&1023;let size=h>>>20;
+      if(size===4095){size=v.getUint32(i,true);i+=4;}
+      if(table&&lv<level){table=null;cell=null;}
+      if(tag===77){table=[];tables.push(table);level=lv;cell=null;}
+      else if(tag===72&&table&&lv===level&&size>=16){cell={col:v.getUint16(i+8,true),row:v.getUint16(i+10,true),lines:[]};table.push(cell);}
+      else if(tag===67&&cell){const t=paraText(d.subarray(i,i+size));if(t)cell.lines.push(t);}
+      i+=size;
+    }
+  }
+  return tables;
+}
+function parseHwpSchedule(tables){
   const data={};
-
-  /* 월 시작 인덱스 목록 수집: 숫자 1~12 이고 다음 토큰도 숫자 1~31 */
-  const monthStarts=[];
-  for(let i=0;i<tokens.length;i++){
-    const n=parseInt(tokens[i]);
-    if(!(n>=1&&n<=12)||!/^\d{1,2}$/.test(tokens[i].trim()))continue;
-    if(i+1<tokens.length){
-      const nx=parseInt(tokens[i+1]);
-      if(nx>=1&&nx<=31&&/^\d{1,2}$/.test(tokens[i+1].trim())){
-        monthStarts.push({m:n,i});
-      }
+  for(const cells of tables){
+    const text=c=>c?c.lines.join(' ').replace(/\s+/g,' ').trim():'';
+    const headers=cells.filter(c=>c.row===0);
+    const col=k=>headers.find(c=>text(c).replace(/\s/g,'').includes(k))?.col;
+    const cm=col('월'),cd=col('일'),ch=col('절기'),cl=col('공과'),ce=col('행사'),cp=col('기도'),cj=col('헌금');
+    if([cm,cd,cl,ce,cp,cj].includes(undefined))continue;
+    let month=0;
+    const rows=[...new Set(cells.map(c=>c.row))].filter(r=>r>0).sort((a,b)=>a-b);
+    for(const r of rows){
+      const row=cells.filter(c=>c.row===r), at=x=>text(row.find(c=>c.col===x));
+      if(parseInt(at(cm)))month=parseInt(at(cm));
+      const d=parseInt(at(cd));
+      if(!month||!d)continue;
+      if(!data[month])data[month]={hj:'',w:[]};
+      if(at(cj))data[month].hj=at(cj);
+      const pr=row.filter(c=>c.col>=cp&&c.col<cj).sort((a,b)=>a.col-b.col).map(text);
+      /* 2월부터 칸이 나뉜 첫 번째 기도 담당은 학생 부모님 */
+      if(month>=2&&pr.length>1&&pr[0])pr[0]+=' 부모님';
+      data[month].w.push({d,h:at(ch),l:at(cl),e:at(ce),p:pr[0]||'',tp:pr[1]||''});
     }
-  }
-
-  for(let mi=0;mi<monthStarts.length;mi++){
-    const{m,i:mStart}=monthStarts[mi];
-    if(data[m])continue;
-    const mEnd=mi+1<monthStarts.length?monthStarts[mi+1].i:tokens.length;
-    const mt=tokens.slice(mStart+1,mEnd);
-
-    /* 헌금/정리조(hj) 수집 */
-    let hjColor='',hjPerson='',hjOrg='',hjOrgMem='';
-    for(let t=0;t<mt.length;t++){
-      const tk=mt[t];
-      if(isHjColor(tk)&&!hjColor){hjColor=tk;continue;}
-      if(hjColor&&!hjPerson&&tk.startsWith('(')&&tk.endsWith(')')){hjPerson=tk.slice(1,-1);continue;}
-      if(tk==='/'&&hjColor)continue;
-      if(hjColor&&hjPerson&&(tk.endsWith('조')||/[A-Z]조/.test(tk))&&!hjOrg){hjOrg=tk;continue;}
-      if(hjOrg&&tk.startsWith('(')&&tk.endsWith(')')){hjOrgMem=tk.slice(1,-1);break;}
-    }
-    const hj=hjColor&&hjPerson&&hjOrg
-      ?`${hjColor} (${hjPerson}) / ${hjOrg}${hjOrgMem?' ('+hjOrgMem+')':''}`
-      :(hjColor||'');
-
-    /* 주차별 파싱 */
-    const weeks=[];
-    let wi=0;
-    while(wi<mt.length){
-      const day=parseInt(mt[wi]);
-      if(!(day>=1&&day<=31&&/^\d{1,2}$/.test(mt[wi].trim()))){wi++;continue;}
-      let k=wi+1;
-      let holiday='',lesson='',event='',prayer='',tp='';
-
-      /* 절기 */
-      if(k<mt.length){
-        const ht=mt[k];
-        if(HOLIDAY_SINGLE.has(ht)||HOLIDAY_SINGLE.has(ht.replace(' ',''))){
-          holiday=ht.replace(' ','');k++;
-        }
-      }
-
-      /* 공과: '과' 포함 or '설교' or '성경학교' or '학교' 포함
-         또는 성경구절 포함 (고후, 삼상, 요 등) */
-      if(k<mt.length){
-        const lt=mt[k];
-        if(lt.includes('과')||lt.includes('설교')||lt.includes('성경학교')||lt.includes('학교')
-           ||/\([가-힣]+\s*\d+:\d+\)/.test(lt)){
-          lesson=lt;k++;
-        }
-      }
-
-      /* 행사(3부): 인명도 아니고 숫자도 아니고 헌금색도 아닌 텍스트
-         최대 2토큰까지 합산 (예: '어버이주일행사' '야외예배') */
-      const isDay=(s)=>{const n=parseInt(s);return n>=1&&n<=31&&/^\d{1,2}$/.test(s.trim());};
-      if(k<mt.length){
-        const et=mt[k];
-        if(!isPersonName(et)&&!isDay(et)&&!isHjColor(et)&&et!=='/'&&!et.startsWith('(')){
-          event=et;k++;
-          /* 두 번째 행사 토큰 (연속된 행사 설명) */
-          if(k<mt.length){
-            const et2=mt[k];
-            if(!isPersonName(et2)&&!isDay(et2)&&!isHjColor(et2)&&et2!=='/'&&!et2.startsWith('(')){
-              event+=' '+et2;k++;
-            }
-          }
-        }
-      }
-
-      /* 기도 */
-      if(k<mt.length&&isPersonName(mt[k])){prayer=mt[k];k++;}
-      /* 교사회 기도 */
-      if(k<mt.length&&isPersonName(mt[k])){tp=mt[k];k++;}
-
-      if(lesson||event||prayer){
-        weeks.push({d:day,h:holiday,l:lesson,e:event.trim(),p:prayer,tp});
-      }
-      wi=k;
-    }
-
-    if(weeks.length>0)data[m]={hj,w:weeks};
   }
   return data;
 }
@@ -1451,7 +1238,7 @@ function applyHwpData(){
 /* ── JSON 내보내기/가져오기 ── */
 function exportJSON(){
   const blob=new Blob([JSON.stringify({schedule:S,template:TPL},null,2)],{type:'application/json'});
-  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:'영아부_일정_2026.json'});
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:'영아부_일정_2027.json'});
   a.click();URL.revokeObjectURL(a.href);
 }
 function importJSON(e){
